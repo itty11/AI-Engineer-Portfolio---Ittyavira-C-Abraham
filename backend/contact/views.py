@@ -96,7 +96,7 @@ class ChatView(APIView):
       groq_key = os.getenv('GROQ_API_KEY')
 
       payload = {
-          'model': 'llama-3.1-8b-instant',  # MUST BE llama-3.1-8b-instant
+          'model': 'openai/gpt-oss-20b',  
           'messages': [
               {
                   'role': 'system',
