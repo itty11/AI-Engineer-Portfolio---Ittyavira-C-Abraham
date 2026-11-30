@@ -1252,6 +1252,89 @@
       #skills .card-dark { min-height: 240px; }
     }
 
+/* ── Experience (LinkedIn-style) ── */
+.exp-company{
+  padding:1.4rem 1.5rem;
+  margin-bottom:1.25rem;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:linear-gradient(145deg, rgba(17,27,47,.88), rgba(12,18,32,.9));
+}
+.exp-company-head{
+  margin-bottom:1.1rem;
+  padding-bottom:.85rem;
+  border-bottom:1px solid var(--border);
+}
+.exp-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;
+  color:var(--muted);
+}
+.exp-points{
+  font-size:.85rem;
+  color:var(--muted);
+  line-height:1.6;
+  display:flex;
+  flex-direction:column;
+  gap:.4rem;
+}
+.exp-company .d-flex.gap-3 + .d-flex.gap-3{ margin-top:.25rem; }
+
+@media (max-width:767.98px){
+  .exp-company{ padding:1.1rem; }
+}
+
+/* ── Certifications ── */
+#certifications .row.g-3.cert-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#certifications .row.cert-row > [class*="col-"]:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - clamp(.45rem, .8vw, .675rem)); /* same width as the cards above */
+}
+
+.cert-card{
+  display:flex; align-items:center; gap:.9rem;
+  padding:1rem 1.15rem;
+  height:100%;
+}
+.cert-card > .bi-patch-check-fill{ font-size:1.15rem; flex-shrink:0; }
+.cert-body{ flex:1; min-width:0; }
+.cert-title{
+  font-family:'Syne',sans-serif;
+  font-weight:700; font-size:.95rem;
+  line-height:1.3; color:var(--text);
+  margin-bottom:.2rem;
+}
+.cert-link{ color:var(--muted); font-size:.8rem; flex-shrink:0; }
+.cert-card:hover .cert-link{ color:var(--blue); }
+
+@media (max-width: 767.98px){
+  #certifications .row.cert-row > [class*="col-"]:last-child:nth-child(odd) {
+  justify-self: stretch;
+  width: auto;
+}
+}
+
+/* ── Hero photo ── */
+.photo-card{
+  margin:0;
+  width:min(260px, 70vw);
+  padding:8px;
+  border-radius:24px;
+  border:1px solid rgba(105,181,255,.28);
+  background:linear-gradient(145deg, rgba(25,39,67,.92), rgba(12,19,34,.96));
+  box-shadow:0 24px 70px rgba(0,0,0,.35), 0 0 50px rgba(76,142,255,.12);
+}
+.photo-card img{
+  display:block;
+  width:100%;
+  height:auto;                 /* frame follows the photo's own shape */
+  max-height:min(380px, 70vh); /* safety limit for very tall photos */
+  object-fit:cover;
+  object-position:center top;
+  border-radius:17px;
+}
+
   </style>
 </head>
 
@@ -1273,6 +1356,8 @@
       <a href="#skills"     class="nav-link-custom">Skills</a>
       <a href="#projects"   class="nav-link-custom">Projects</a>
       <a href="#experience" class="nav-link-custom">Experience</a>
+      <a href="#education"  class="nav-link-custom">Education</a>
+      <a href="#certifications" class="nav-link-custom">Certifications</a>
       <a href="#publications" class="nav-link-custom">Publications</a>
       <a href="#contact"    class="nav-link-custom">Contact</a>
       <a href="Ittyavira_C_Abraham_AI_Engineer_Resume.pdf" class="nav-cta ms-2">Resume</a>
@@ -1376,24 +1461,11 @@
           </a>
         </div>
       </div>
+      
       <div class="col-lg-4 d-flex justify-content-center justify-content-lg-end align-items-center mt-4 mt-lg-0">
-        <div class="avatar-box" style="padding:0; overflow:hidden;">
-      <div style="
-        width: min(149px, 70vw);
-        height: min(200px, 96vw);
-        border-radius:10px;
-        overflow:hidden;
-        border:2px solid rgba(79,158,248,0.3);
-        box-shadow:0 0 40px rgba(79,158,248,0.15);
-        flex-shrink:0;
-            ">    
-      <img
-        src="photo.jpg"
-        alt="Ittyavira C Abraham"
-        style="width:100%; height:100%; object-fit:cover; object-position:center top;"
-      />
-      </div>  
-</div>
+        <figure class="photo-card">
+          <img src="photo.jpg" alt="Ittyavira C Abraham" />
+        </figure>
       </div>
     </div>
   </div>
@@ -1812,52 +1884,85 @@
 
     <div style="max-width:860px;margin-top:2rem">
 
-      <!-- Item 1 — Current Internship -->
-      <div class="d-flex gap-3 mb-4">
-        <div class="d-flex flex-column align-items-center">
-          <div class="timeline-dot"></div>
-          <div class="timeline-line"></div>
+      <!-- ── Company 1: CIC ── -->
+      <div class="exp-company">
+        <div class="exp-company-head">
+          <div class="font-display fw-bold" style="font-size:1.05rem">Cyber Intelligence Corps (CIC)</div>
+          <div class="exp-meta">Internship · Thiruvananthapuram, Kerala, India</div>
         </div>
-        <div>
-          <div class="font-display fw-bold" style="font-size:1rem">AI/ML Developer Intern</div>
-          <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
-            <span style="font-size:.85rem;color:var(--blue);font-weight:500">Cyber Intelligence Corps (CIC)</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)">May, 2026 – Present</span>
-            <span class="badge-current">Current</span>
+
+        <!-- Role 1: current -->
+        <div class="d-flex gap-3">
+          <div class="d-flex flex-column align-items-center">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
           </div>
-          <div style="font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:.4rem">
-            <div>› Developing AI/ML solutions for real-world applications in a collaborative development environment.</div>
-            <div>› Building and integrating AI-powered features using Python, FastAPI, Docker, and computer vision technologies.</div>
-            <div>› Collaborating with cross-functional teams on AI and cybersecurity-related projects while maintaining confidentiality.</div>
-            <div>› Contributing to debugging, testing, deployment, and technical documentation following software engineering best practices.</div>
-            <div>› Conduct AI training sessions for trainees, explaining AI and Machine Learning concepts and supporting their technical learning.</div>
+          <div class="pb-4">
+            <div class="font-display fw-bold" style="font-size:1rem">AI/ML Developer Intern</div>
+            <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
+              <span class="exp-meta">Aug 2026 – Present · Hybrid</span>
+              <span class="badge-current">Current</span>
+            </div>
+            <div class="exp-points">
+              <div>› Developing AI/ML solutions for real-world applications in a collaborative development environment.</div>
+              <div>› Building and integrating AI-powered features using Python, FastAPI, Docker, and computer vision technologies.</div>
+              <div>› Collaborating with cross-functional teams on AI and cybersecurity-related projects while maintaining confidentiality.</div>
+              <div>› Contributing to debugging, testing, deployment, and technical documentation following software engineering best practices.</div>
+              <div>› Conduct AI training sessions for trainees, explaining AI and Machine Learning concepts and supporting their technical learning.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="d-flex gap-3">
+          <div class="d-flex flex-column align-items-center">
+            <div class="timeline-dot dim"></div>
+          </div>
+          <div>
+            <div class="font-display fw-bold" style="font-size:1rem">AI/ML Intern</div>
+            <div class="exp-meta mb-2">May 2026 – Aug 2026 · Remote</div>
+            <div class="exp-points">
+              <div>› Contributing to AI/ML projects in a professional development environment.</div>
+              <div>› Working with machine learning workflows including data preprocessing, model development, evaluation, and deployment.</div>
+              <div>› Collaborating with team members on real-world AI and cybersecurity-related initiatives while adhering to confidentiality requirements.</div>
+              <div>› Gaining hands-on experience with Python, Machine Learning, Generative AI concepts, and industry development practices.</div>
+              <div>› Strengthening skills in problem-solving, debugging, documentation, and project execution.</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Item 2 — Previous -->
-      <div class="d-flex gap-3 mb-4">
-        <div class="d-flex flex-column align-items-center">
-          <div class="timeline-dot dim"></div>
-          <div class="timeline-line"></div>
+      <!-- ── Company 2: Edunet ── -->
+      <div class="exp-company">
+        <div class="exp-company-head">
+          <div class="font-display fw-bold" style="font-size:1.05rem">Edunet Foundation</div>
+          <div class="exp-meta">Internship · Bengaluru, Karnataka, India · Remote</div>
         </div>
-        <div>
-          <div class="font-display fw-bold" style="font-size:1rem">AI/ML Intern</div>
-          <div class="d-flex gap-2 align-items-center flex-wrap mb-2">
-            <span style="font-size:.85rem;color:var(--blue);font-weight:500">Edunet Foundations and Microsoft (AICTE)</span>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted)">April, 2025 - May, 2025</span>
+
+        <div class="d-flex gap-3">
+          <div class="d-flex flex-column align-items-center">
+            <div class="timeline-dot dim"></div>
           </div>
-          <div style="font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:.4rem">
-            <div>› Selected for a 4-week national internship focused on building foundational skills in Artificial Intelligence, Machine Learning, and Deep Learning, organized by Edunet Foundation in collaboration with Microsoft and AICTE.</div>
-            <div>› Learned and applied concepts like Supervised/Unsupervised Learning, Computer Vision, and Generative AI using Azure.</div>
-            <div>› Completed hands-on exercises using Microsoft Learn and LMS portal.</div>
-            <div>› Participated in masterclasses conducted by industry experts.</div>
-            <div>› Project: Car Price Prediction and Classification using Machine Learning
-              <div style="display:flex;flex-direction:column;gap:.3rem;margin-top:.4rem;padding-left:1.25rem;">
-                <div>– Built regression models (Linear, Random Forest, SVR) to predict car prices using real-world Indian datasets.</div>
-                <div>– Applied classification algorithms (Logistic Regression, SVM) to categorize cars based on brand and fuel type.</div>
-                <div>– Implemented PCA for dimensionality reduction and KMeans for clustering to uncover data patterns.</div>
-                <div>– Evaluated models using RMSE, R², and accuracy metrics, with visual insights via confusion matrices and feature importance charts.</div>
+          <div>
+            <div class="font-display fw-bold" style="font-size:1rem">Artificial Intelligence Intern</div>
+            <div class="exp-meta mb-2">Apr 2025 – May 2025</div>
+            <div style="font-size:.85rem;color:var(--text);font-weight:600;margin-bottom:.4rem">
+              AI/ML Intern – Foundations of Artificial Intelligence
+            </div>
+            <div class="exp-points">
+              <div>› Selected for a 4-week national internship focused on building foundational skills in Artificial Intelligence, Machine Learning, and Deep Learning, organized by Edunet Foundation in collaboration with Microsoft and AICTE.</div>
+              <div style="color:var(--text);font-weight:600;margin-top:.3rem">Key Highlights</div>
+              <div>› Learned and applied concepts like Supervised/Unsupervised Learning, Computer Vision, and Generative AI using Azure.</div>
+              <div>› Completed hands-on exercises using Microsoft Learn and LMS portal.</div>
+              <div>› Participated in masterclasses conducted by industry experts.</div>
+              <div>› Developed a project under mentorship, demonstrating understanding of AI-based real-world problem solving.</div>
+              <div>› Project: Car Price Prediction and Classification using Machine Learning
+                <div style="display:flex;flex-direction:column;gap:.3rem;margin-top:.4rem;padding-left:1.25rem;">
+                  <div>– Built regression models (Linear, Random Forest, SVR) to predict car prices using real-world Indian datasets.</div>
+                  <div>– Applied classification algorithms (Logistic Regression, SVM) to categorize cars based on brand and fuel type.</div>
+                  <div>– Implemented PCA for dimensionality reduction and KMeans for clustering to uncover data patterns.</div>
+                  <div>– Evaluated models using RMSE, R², and accuracy metrics, with visual insights via confusion matrices and feature importance charts.</div>
+                </div>
               </div>
             </div>
           </div>
@@ -1897,54 +2002,78 @@
     <div class="eyebrow">07 · Certifications</div>
     <h2 class="section-title">Certifications</h2>
 
-    <div class="row g-3 mt-2">
-      <div class="col-md-6 col-lg-4">
-        <a href="https://www.skills.google/public_profiles/ad4fa8bc-5558-4d40-a62a-df80872b9e77"
-          target="_blank" rel="noreferrer"
-          class="card-dark d-flex justify-content-between align-items-center text-decoration-none h-100"
-          style="padding:.85rem 1rem;">
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-patch-check-fill" style="color:var(--green);font-size:.9rem"></i>
-            <span style="font-size:.85rem;color:var(--muted)">Google Cloud</span>
+    <div class="row g-3 cert-row mt-2">
+
+      <!-- 1. Microsoft -->
+      <div class="col-md-6">
+        <a href="https://www.coursera.org/account/accomplishments/professional-cert/2UWJRBL74PPI"
+          target="_blank" rel="noopener noreferrer"
+          class="card-dark cert-card text-decoration-none">
+          <i class="bi bi-patch-check-fill" style="color:var(--blue)"></i>
+          <div class="cert-body">
+            <div class="cert-title">Microsoft AI &amp; ML Engineering</div>
+            <div class="exp-meta">Coursera Professional Certificate · 2025</div>
           </div>
-          <div class="d-flex align-items-center gap-2">
-            <span class="cert-tag c-green">GCP</span>
-            <i class="bi bi-box-arrow-up-right" style="color:var(--muted);font-size:.72rem"></i>
-          </div>
+          <i class="bi bi-box-arrow-up-right cert-link"></i>
         </a>
       </div>
 
-      <div class="col-md-6 col-lg-4">
-        <a href="https://coursera.org/share/639e7131094995077dce215906c37366"
-          target="_blank" rel="noreferrer"
-          class="card-dark d-flex justify-content-between align-items-center text-decoration-none h-100"
-          style="padding:.85rem 1rem;">
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-patch-check-fill" style="color:var(--blue);font-size:.9rem"></i>
-            <span style="font-size:.85rem;color:var(--muted)">Microsoft AI &amp; ML Engineering</span>
+      <!-- 2. IBM -->
+      <div class="col-md-6">
+        <a href="https://www.coursera.org/account/accomplishments/specialization/PRLQER6XMH7L"
+          target="_blank" rel="noopener noreferrer"
+          class="card-dark cert-card text-decoration-none">
+          <i class="bi bi-patch-check-fill" style="color:var(--amber)"></i>
+          <div class="cert-body">
+            <div class="cert-title">IBM Generative AI Engineering with LLMs</div>
+            <div class="exp-meta">Coursera Professional Certificate · 2025</div>
           </div>
-          <div class="d-flex align-items-center gap-2">
-            <span class="cert-tag c-blue">Azure</span>
-            <i class="bi bi-box-arrow-up-right" style="color:var(--muted);font-size:.72rem"></i>
-          </div>
+          <i class="bi bi-box-arrow-up-right cert-link"></i>
         </a>
       </div>
 
-      <div class="col-md-6 col-lg-4">
-        <a href="https://coursera.org/share/5a4ca063031b9d7c4aacb61496619d7c"
-          target="_blank" rel="noreferrer"
-          class="card-dark d-flex justify-content-between align-items-center text-decoration-none h-100"
-          style="padding:.85rem 1rem;">
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-patch-check-fill" style="color:var(--amber);font-size:.9rem"></i>
-            <span style="font-size:.85rem;color:var(--muted)">IBM Generative AI for LLMs</span>
+      <!-- 3. Deloitte -->
+      <div class="col-md-6">
+        <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_ZBkuww8jDQDWKSZfy_1742538072023_completion_certificate.pdf"
+          target="_blank" rel="noopener noreferrer"
+          class="card-dark cert-card text-decoration-none">
+          <i class="bi bi-patch-check-fill" style="color:var(--green)"></i>
+          <div class="cert-body">
+            <div class="cert-title">Deloitte Australia – Data Analytics Job Simulation</div>
+            <div class="exp-meta">Forage · 2025</div>
           </div>
-          <div class="d-flex align-items-center gap-2">
-            <span class="cert-tag c-amber">LangChain</span>
-            <i class="bi bi-box-arrow-up-right" style="color:var(--muted);font-size:.72rem"></i>
-          </div>
+          <i class="bi bi-box-arrow-up-right cert-link"></i>
         </a>
       </div>
+
+      <!-- 4. BCG -->
+      <div class="col-md-6">
+        <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/SKZxezskWgmFjRvj9/gabev3vXhuACr48eb_SKZxezskWgmFjRvj9_ZBkuww8jDQDWKSZfy_1742989401760_completion_certificate.pdf"
+          target="_blank" rel="noopener noreferrer"
+          class="card-dark cert-card text-decoration-none">
+          <i class="bi bi-patch-check-fill" style="color:var(--purple)"></i>
+          <div class="cert-body">
+            <div class="cert-title">BCG – GenAI Job Simulation</div>
+            <div class="exp-meta">Forage · 2025</div>
+          </div>
+          <i class="bi bi-box-arrow-up-right cert-link"></i>
+        </a>
+      </div>
+
+      <!-- 5. LearnQuest -->
+      <div class="col-md-6">
+        <a href="https://www.coursera.org/account/accomplishments/specialization/UQMLC7TNHNNG"
+          target="_blank" rel="noopener noreferrer"
+          class="card-dark cert-card text-decoration-none">
+          <i class="bi bi-patch-check-fill" style="color:var(--teal)"></i>
+          <div class="cert-body">
+            <div class="cert-title">Machine Learning for Supply Chains</div>
+            <div class="exp-meta">LearnQuest / Coursera · 2024</div>
+          </div>
+          <i class="bi bi-box-arrow-up-right cert-link"></i>
+        </a>
+      </div>
+
     </div>
   </div>
 </section>
@@ -2211,13 +2340,13 @@
   });
 
   // Active nav link
-  const sections = ['home','skills','projects','experience', 'publications','contact'];
+  const sections = ['home','skills','projects','experience','education','certifications','publications','contact'];
   window.addEventListener('scroll', () => {
     const links = document.querySelectorAll('.nav-link-custom');
     let current = '';
     sections.forEach(id => {
       const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top < window.innerHeight / 2) current = id;
+      if (el && el.getBoundingClientRect().top < window.innerHeight / 2) current = (id === 'education' || id === 'certifications') ? 'experience' : id;
     });
     links.forEach(l => {
       l.classList.toggle('active', l.getAttribute('href') === `#${current}`);
@@ -2264,6 +2393,18 @@ function playIntro() {
   };
 }
 
+function toSpeakable(text) {
+  return text
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/[*_`#>]+/g, '')
+    .replace(/^\s*[-•]\s+/gm, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+  text = toSpeakable(text);
+  if (!text) return;
+
 function speakText(text) {
   if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
 
@@ -2291,7 +2432,12 @@ function speakText(text) {
 function addMessage(text, sender) {
   const div = document.createElement('div');
   div.className = `chat-msg ${sender}`;
-  div.textContent = text;
+  div.innerHTML = text
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(https?:\/\/[^\s)]+)/g,
+      '<a href="$1" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:underline">$1</a>')
+    .replace(/\n/g, '<br>');
   chatMessages.appendChild(div);
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }

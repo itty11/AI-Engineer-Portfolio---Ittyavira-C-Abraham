@@ -65,33 +65,26 @@ Docker, Git, GitHub
 
 PROFESSIONAL EXPERIENCE:
 
-1. AI/ML Developer Intern
-   Cyber Intelligence Corps (CIC)
-   August 2026 – Present
+Cyber Intelligence Corps (CIC), Thiruvananthapuram, Kerala, India (Internship)
 
-   - Working on AI/ML engineering and full-stack AI applications.
-   - Contributing to Vision Guard, an AI-powered factory
-     surveillance system.
-   - Working on computer vision, facial recognition
-     and FAISS-based similarity search.
-   - Contributing to backend integration and
-     application development using FastAPI.
+1. AI/ML Developer Intern (Hybrid), August 2026 – Present
+   - Developing AI/ML solutions for real-world applications in a collaborative development environment.
+   - Building and integrating AI-powered features using Python, FastAPI, Docker and computer vision technologies.
+   - Collaborating with cross-functional teams on AI and cybersecurity-related projects while maintaining confidentiality.
+   - Contributing to debugging, testing, deployment and technical documentation.
+   - Conducting AI training sessions for trainees on AI and Machine Learning concepts.
 
-2. AI/ML Intern
-   Cyber Intelligence Corps (CIC)
-   May 2026 – July 2026
+2. AI/ML Intern (Remote), May 2026 – August 2026
+   - Contributing to AI/ML projects in a professional development environment.
+   - Working with ML workflows including data preprocessing, model development, evaluation and deployment.
+   - Collaborating on real-world AI and cybersecurity-related initiatives under confidentiality requirements.
 
-   - Contributed to AI/ML development and project implementation.
-   - Participated in AI research and engineering activities.
+Edunet Foundation, Bengaluru, Karnataka, India (Internship, Remote)
 
-3. AI/ML Intern
-   Edunet Foundation | Microsoft | AICTE
-   April 2025 – May 2025
-
-   - Worked with Microsoft Azure AI services.
-   - Applied supervised and unsupervised machine learning
-     techniques.
-   - Gained practical exposure to AI/ML engineering workflows.
+3. Artificial Intelligence Intern, April 2025 – May 2025
+   - 4-week national internship in Artificial Intelligence, Machine Learning and Deep Learning, organized by Edunet Foundation in collaboration with Microsoft and AICTE.
+   - Applied supervised and unsupervised learning, computer vision and generative AI concepts using Azure.
+   - Project: Car Price Prediction and Classification using Machine Learning (regression, classification, PCA, KMeans, evaluated with RMSE, R² and accuracy).
 
 
 FEATURED PROJECTS:
@@ -181,22 +174,19 @@ EDUCATION:
 
 CERTIFICATIONS:
 
-- Microsoft AI & ML Engineering Professional Certificate
-- IBM Generative AI Engineering with LLMs Specialization
-- Google Cloud Platform (GCP) learning and certification
-
-Additional:
-- Deloitte Data Analytics Job Simulation – Forage
+- Microsoft AI & ML Engineering (Coursera Professional Certificate, 2025)
+- IBM Generative AI Engineering with LLMs (Coursera Professional Certificate, 2025)
+- Deloitte Australia Data Analytics Job Simulation (Forage, 2025)
+- BCG GenAI Job Simulation (Forage, 2025)
+- Machine Learning for Supply Chains (LearnQuest / Coursera, 2024)
 
 
 PUBLICATION:
 
-Title: Role of Data Mining in Customer Relationship Management
+Title: Role of Data Mining in Customer Relationship Management: A Conceptual Review
 Published: April 2022
-Journal: International Journal of Research
-
-Publication URL:
-https://ijrjournal.com/index.php/ijr/article/view/450
+Journal: International Journal of Research (IJR)
+Where to read it: the Research section of this portfolio page
 
 
 CORE AREAS OF INTEREST:
