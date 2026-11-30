@@ -1,49 +1,213 @@
+
 # contact/portfolio_context.py
 
 PORTFOLIO_CONTEXT = """
+PROFESSIONAL PROFILE:
 Name: Ittyavira C Abraham
-Role: AI Engineer & Python Developer
+Role: AI/ML Engineer | Python Developer
 Location: Kerala, India
 Email: ittyavirac.abraham@gmail.com
+
 GitHub: https://github.com/itty11
 LinkedIn: https://linkedin.com/in/ittyavira-c-abraham-5435621b7
 Hugging Face: https://huggingface.co/ittyavira
 Kaggle: https://www.kaggle.com/ittyaviracabraham
 LeetCode: https://leetcode.com/u/good_master11/
 HackerRank: https://www.hackerrank.com/profile/ittyavirac_abra1
-Available: Yes — open to full-time AI/ML roles
 
-SKILLS:
-Machine Learning: Linear Regression, Logistic Regression, kNN, SVM, Random Forest, XGBoost, PCA, K-Means
-Deep Learning: TensorFlow, PyTorch, LSTM, SARIMA, Time Series Forecasting
-Computer Vision: OpenCV, FAISS, SORT Tracking, CLAHE, Face Recognition, Docker
-Generative AI & NLP: RAG, LangChain, Hugging Face, Transformers, Prompt Engineering, Vector Search, OpenAI APIs
-Backend: Python, FastAPI, Django, Streamlit, API Development
-Frontend: React, Bootstrap, Tailwind CSS, JavaScript, HTML/CSS/SCSS
-Data & Cloud: PostgreSQL, MongoDB, SQL, GCP, Azure, Git & GitHub
+Availability: Open to full-time AI/ML Engineer, AI Engineer,
+Machine Learning Engineer and Python Developer opportunities.
 
-EXPERIENCE:
-1. AI/ML Developer Intern at Cyber Intelligence Corps (CIC) — May 2026 to Present
-   Working on computer vision, FAISS facial recognition, Leave Management System with FastAPI
 
-2. AI/ML Intern at Edunet Foundations and Microsoft AICTE — April 2025 to May 2025
-   Applied Azure AI services, supervised and unsupervised learning techniques
+TECHNICAL SKILLS:
 
-PROJECTS:
-1. RAG Chatbot System — LangChain, Gradio, GenAI, RAG, Python
-2. AI Resume Enhancer — Transformers, Hugging Face, LangChain, Gradio
-3. Smart Health Risk Predictor — XGBoost, Random Forest, scikit-learn
-4. BERT News Classifier — BERT, NLP, Transformers
-5. Exam PredictorAI — SBERT, LangChain, FastAPI, React, Groq API, JWT
+Programming:
+Python, SQL, JavaScript
+
+Machine Learning:
+Scikit-learn, Linear Regression, Logistic Regression,
+K-Nearest Neighbors (kNN), Support Vector Machines (SVM),
+Random Forest, XGBoost, PCA, K-Means Clustering,
+Feature Engineering, Model Evaluation
+
+Reinforcement Learning:
+Q-Learning, Deep Q-Networks (DQN), Policy Gradients,
+Proximal Policy Optimization (PPO),
+Markov Decision Processes (MDPs), Gymnasium
+
+Deep Learning & Time Series:
+TensorFlow, PyTorch, Keras, Neural Networks,
+LSTM, SARIMA, Time Series Forecasting
+
+Computer Vision:
+OpenCV, FAISS, Face Recognition, SORT Tracking,
+CLAHE, Image Processing
+
+Generative AI & NLP:
+Retrieval-Augmented Generation (RAG),
+LangChain, Hugging Face, Transformers,
+Prompt Engineering, Semantic Search,
+Vector Embeddings, Vector Search, OpenAI APIs
+
+Backend & API Development:
+FastAPI, Django, Flask, Streamlit,
+REST API Development, JWT Authentication
+
+Frontend Development:
+React, Bootstrap, Tailwind CSS,
+JavaScript, HTML, CSS, SCSS
+
+Databases, Cloud & DevOps:
+PostgreSQL, MongoDB, SQL,
+Google Cloud Platform (GCP), Microsoft Azure,
+Docker, Git, GitHub
+
+
+PROFESSIONAL EXPERIENCE:
+
+1. AI/ML Developer Intern
+   Cyber Intelligence Corps (CIC)
+   August 2026 – Present
+
+   - Working on AI/ML engineering and full-stack AI applications.
+   - Contributing to Vision Guard, an AI-powered factory
+     surveillance system.
+   - Working on computer vision, facial recognition
+     and FAISS-based similarity search.
+   - Contributing to backend integration and
+     application development using FastAPI.
+
+2. AI/ML Intern
+   Cyber Intelligence Corps (CIC)
+   May 2026 – July 2026
+
+   - Contributed to AI/ML development and project implementation.
+   - Participated in AI research and engineering activities.
+
+3. AI/ML Intern
+   Edunet Foundation | Microsoft | AICTE
+   April 2025 – May 2025
+
+   - Worked with Microsoft Azure AI services.
+   - Applied supervised and unsupervised machine learning
+     techniques.
+   - Gained practical exposure to AI/ML engineering workflows.
+
+
+FEATURED PROJECTS:
+
+1. AI-Powered Infrastructure Monitoring and Anomaly Detection
+   System (InfraGuard AI)
+
+   An end-to-end AIOps platform that monitors infrastructure
+   telemetry and detects anomalies using machine learning
+   and deep learning techniques.
+
+   Technologies:
+   Python, FastAPI, PostgreSQL, Docker, TensorFlow,
+   Keras, Isolation Forest, Streamlit
+
+2. Exam PredictorAI
+
+   Full-stack AI-powered examination question prediction
+   platform that analyses historical question papers,
+   identifies semantically similar questions and generates
+   predicted question papers as downloadable PDFs.
+
+   Technologies:
+   SBERT, Sentence Transformers, LangChain, FastAPI,
+   React, PyMuPDF, ReportLab, JWT, Groq API
+
+3. Reinforcement Learning-Based Dynamic Pricing System
+
+   A Q-learning-based dynamic pricing system that simulates
+   market conditions and learns pricing strategies to
+   optimize revenue while balancing customer demand
+   and unmet-demand penalties.
+
+   Highlights:
+   - 60-day synthetic market simulation
+   - Q-learning agent and configurable penalty scenarios
+   - Evaluation across 20 random seeds
+   - Interactive Streamlit dashboard
+   - Automated testing
+
+   Technologies:
+   Python, Q-Learning, Reinforcement Learning,
+   NumPy, Streamlit, Pytest
+
+4. RAG Chatbot System
+
+   Retrieval-Augmented Generation chatbot that answers
+   questions from documents using semantic search,
+   vector embeddings and large language models.
+
+   Technologies:
+   Python, LangChain, Gradio, FastAPI,
+   Generative AI, RAG
+
+5. Smart Health Risk Predictor
+
+   Multi-disease prediction system using machine learning
+   algorithms for health risk prediction, feature engineering
+   and model performance comparison.
+
+   Technologies:
+   Python, Scikit-learn, Logistic Regression,
+   Random Forest, XGBoost, PCA, K-Means
+
+6. BERT-Based News Classifier
+
+   Fine-tuned BERT transformer model for news classification,
+   distinguishing fake and real news using NLP techniques.
+
+   Technologies:
+   Python, BERT, Transformers, NLP,
+   Hugging Face, Jupyter Notebook
+
 
 EDUCATION:
-MCA with Artificial Intelligence — Amrita Vishwa Vidyapeetham 2023-2025
-BCA — IFIM College 2019-2023
+
+1. Master of Computer Applications (MCA) – Artificial Intelligence
+   Amrita Vishwa Vidyapeetham
+   2023 – 2025
+   CGPA: 8.04
+
+2. Bachelor of Computer Applications (BCA)
+   IFIM College, Bangalore University
+   2019 – 2023
+   CGPA: 7.04
+
 
 CERTIFICATIONS:
-Google Cloud GCP, Microsoft AI & ML Engineering Azure, IBM Generative AI for LLMs
+
+- Microsoft AI & ML Engineering Professional Certificate
+- IBM Generative AI Engineering with LLMs Specialization
+- Google Cloud Platform (GCP) learning and certification
+
+Additional:
+- Deloitte Data Analytics Job Simulation – Forage
+
 
 PUBLICATION:
-Role of Data Mining in CRM — International Journal of Research, April 2022
-Link: https://ijrjournal.com/index.php/ijr/article/view/450
+
+Title: Role of Data Mining in Customer Relationship Management
+Published: April 2022
+Journal: International Journal of Research
+
+Publication URL:
+https://ijrjournal.com/index.php/ijr/article/view/450
+
+
+CORE AREAS OF INTEREST:
+
+- Artificial Intelligence and Machine Learning
+- Generative AI and Large Language Models
+- Agentic AI and AI Agents
+- Reinforcement Learning
+- MLOps and AI Deployment
+- Computer Vision
+- Natural Language Processing
+- Cloud-Based AI Solutions
+- Intelligent Automation
 """

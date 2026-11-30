@@ -1063,7 +1063,7 @@
     #skills .row.g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     #projects .row.g-3 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
+      grid-auto-rows: auto;
     }
     #education .row.g-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #certifications .row.g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1089,7 +1089,7 @@
     }
 
     #skills .card-dark { min-height: 190px; }
-    #projects .card-dark { min-height: 330px; }
+    #projects .card-dark { min-height: 0; }
     #certifications .card-dark { min-height: 82px; }
 
     #experience .container > div[style*="max-width"] {
@@ -1203,7 +1203,7 @@
       #projects .row.g-3,
       #education .row.g-3,
       #certifications .row.g-3 { grid-template-columns: minmax(0, 1fr); }
-      #projects .row.g-3 { grid-auto-rows: auto; }
+      #projects .row.g-3 { grid-auto-rows: 1fr; }
       #skills .card-dark { min-height: 172px; }
       #projects .card-dark,
       #certifications .card-dark { min-height: 0; }
@@ -1421,6 +1421,16 @@
           <span class="skill-tag">PCA</span><span class="skill-tag">K-Means</span>
         </div>
       </div></div>
+      <div class="col-md-6 col-lg-4"><div class="card-dark c-amber">
+  <div class="font-display fw-bold mb-3" style="font-size:.95rem">
+    <span style="width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block;margin-right:8px"></span>Reinforcement Learning
+  </div>
+  <div class="d-flex flex-wrap gap-1">
+    <span class="skill-tag">Q-Learning</span><span class="skill-tag">Deep Q-Networks (DQN)</span>
+    <span class="skill-tag">Policy Gradients</span><span class="skill-tag">PPO</span>
+    <span class="skill-tag">Markov Decision Processes</span><span class="skill-tag">Gymnasium</span>
+  </div>
+</div></div>
       <div class="col-md-6 col-lg-4"><div class="card-dark c-purple">
         <div class="font-display fw-bold mb-3" style="font-size:.95rem">
           <span style="width:8px;height:8px;border-radius:50%;background:var(--purple);display:inline-block;margin-right:8px"></span>Deep Learning
@@ -1489,128 +1499,294 @@
   </div>
 </section>
 
+
 <!-- ══ PROJECTS ══ -->
 <section id="projects">
   <div class="container">
     <div class="eyebrow">04 · Projects</div>
     <h2 class="section-title">Featured Work</h2>
-    <p style="color:var(--muted);max-width:500px;margin-bottom:3rem">End-to-end AI systems built and deployed in production environments.</p>
+    <p style="color:var(--muted);max-width:500px;margin-bottom:3rem">
+      End-to-end AI systems built across Machine Learning, Generative AI,
+      NLP and intelligent software engineering.
+    </p>
+
     <div class="row g-3">
 
-      <div class="col-md-6"><div class="card-dark c-amber h-100 d-flex flex-column gap-3">
-        <div class="d-flex justify-content-between align-items-start">
-          <div class="proj-icon c-amber">RAG</div>
-          <div class="d-flex gap-2">
-            <a href="https://github.com/itty11/AI-RAG-Assistant-using-LangChain-Final-Project-IBM-GenAI-Capstone-" class="proj-link">GitHub</a>
-          </div>
-        </div>
-        <div class="font-display fw-bold" style="font-size:1.1rem">RAG Chatbot System</div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">Built a production-ready Retrieval-Augmented Generation (RAG) chatbot that answers questions from documents using semantic search, vector embeddings, and LLMs via LangChain and FastAPI.</p>
-        <div class="d-flex flex-wrap gap-1">
-          <span class="proj-tag">LangChain</span><span class="proj-tag">Gradio</span>
-          <span class="proj-tag">GenAI</span><span class="proj-tag">RAG</span><span class="proj-tag">Python</span>
-        </div>
-      </div></div>
+      <!-- 01. INFRAGUARD AI -->
+      <div class="col-md-6">
+        <div class="card-dark c-coral h-100 d-flex flex-column gap-3">
 
-      <div class="col-md-6"><div class="card-dark c-blue h-100 d-flex flex-column gap-3">
-        <div class="d-flex justify-content-between align-items-start">
-          <div class="proj-icon c-blue">AI</div>
-          <div class="d-flex gap-2">
-            <a href="https://github.com/itty11/Resume-Enhancer-using-Hugging-Face-Transformers" class="proj-link">GitHub</a>
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="proj-icon"
+                 style="background:rgba(249,115,22,0.12);color:var(--coral);border:1px solid rgba(249,115,22,0.3)">
+              OPS
+            </div>
+            <a href="https://github.com/itty11/infraguard-ai"
+               class="proj-link" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
           </div>
-        </div>
-        <div class="font-display fw-bold" style="font-size:1.1rem">AI Resume Enhancer</div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">Built an AI-powered resume analysis system using transformer models to evaluate resumes against job descriptions, identify missing skills, and suggest improvements.</p>
-        <div class="d-flex flex-wrap gap-1">
-          <span class="proj-tag">Transformers</span><span class="proj-tag">Hugging Face</span>
-          <span class="proj-tag">LangChain</span><span class="proj-tag">Gradio</span>
-        </div>
-      </div></div>
 
-      <div class="col-md-6"><div class="card-dark c-green h-100 d-flex flex-column gap-3">
-        <div class="d-flex justify-content-between align-items-start">
-          <div class="proj-icon c-green">ML</div>
-          <div class="d-flex gap-2">
-            <a href="https://github.com/itty11/Smart-Health-Risk-Predictor" class="proj-link">GitHub</a>
+          <div>
+            <div class="font-display fw-bold" style="font-size:1.1rem;margin-bottom:.3rem">
+              AI-Powered Infrastructure Monitoring &amp; Anomaly Detection System
+            </div>
+            <span class="proj-tag">AIOps</span>
           </div>
-        </div>
-        <div class="font-display fw-bold" style="font-size:1.1rem">Smart Health Risk Predictor</div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">Developed a multi-disease prediction system using machine learning models including Logistic Regression, Random Forest, and XGBoost, with feature engineering and performance comparison across datasets.</p>
-        <div class="d-flex flex-wrap gap-1">
-          <span class="proj-tag">Logistic Regression</span><span class="proj-tag">Random Forest</span>
-          <span class="proj-tag">XGBoost</span><span class="proj-tag">scikit-learn</span>
-        </div>
-      </div></div>
 
-      <div class="col-md-6"><div class="card-dark c-purple h-100 d-flex flex-column gap-3">
-        <div class="d-flex justify-content-between align-items-start">
-          <div class="proj-icon c-purple">NLP</div>
-          <div class="d-flex gap-2">
-            <a href="https://github.com/itty11/BERT-based-News-Classifier" class="proj-link">GitHub</a>
-          </div>
-        </div>
-        <div class="font-display fw-bold" style="font-size:1.1rem">BERT News Classifier</div>
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">Fine-tuned a BERT-based transformer model for news classification, achieving high accuracy in detecting fake vs real news using NLP techniques.</p>
-        <div class="d-flex flex-wrap gap-1">
-          <span class="proj-tag">BERT</span><span class="proj-tag">NLP</span>
-          <span class="proj-tag">Jupyter Notebook</span><span class="proj-tag">Classification</span>
-        </div>
-      </div></div>
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">
+            An end-to-end AIOps platform that monitors infrastructure
+            metrics and applies machine learning to detect anomalies
+            and identify potential system issues before they lead to downtime.
+          </p>
 
-      <div class="col-md-6"><div class="card-dark c-teal h-100 d-flex flex-column gap-3">
-        <div class="d-flex justify-content-between align-items-start">
-          <div class="proj-icon" style="background:var(--teal-dim,rgba(20,184,166,0.12));color:var(--teal);border:1px solid rgba(20,184,166,0.3);">AI</div>
-          <div class="d-flex gap-2">
-            <a href="https://github.com/itty11/AI-Powered-Exam-Prediction-System" class="proj-link">GitHub</a>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">FastAPI</span>
+            <span class="proj-tag">PostgreSQL</span>
+            <span class="proj-tag">TensorFlow</span>
+            <span class="proj-tag">Isolation Forest</span>
+            <span class="proj-tag">Docker</span>
+            <span class="proj-tag">Streamlit</span>
           </div>
-        </div>
 
-        <div>
-          <div class="font-display fw-bold" style="font-size:1.1rem;margin-bottom:.3rem">
-            Exam PredictorAI
-          </div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--teal,#14b8a6);background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.25);padding:.2rem .65rem;border-radius:99px;display:inline-block;">
-            Full Stack AI
-          </div>
         </div>
+      </div>
 
-        <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">
-          AI-powered exam question predictor that analyses past exam papers and generates
-          predicted question papers as downloadable PDFs. Achieves
-          <strong style="color:var(--text)">90–100% question repetition detection accuracy</strong>
-          using SBERT semantic embeddings vs 60% TF-IDF baseline.
-        </p>
+      <!-- 02. EXAM PREDICTOR AI -->
+      <div class="col-md-6">
+        <div class="card-dark c-teal h-100 d-flex flex-column gap-3">
 
-        <div style="display:flex;flex-direction:column;gap:.35rem">
-          <div style="font-size:.78rem;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem">
-            <span style="color:var(--teal,#14b8a6);flex-shrink:0">›</span>
-            PDF extraction → semantic similarity → LLM prediction → PDF generation
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="proj-icon"
+                 style="background:var(--teal-dim,rgba(20,184,166,0.12));color:var(--teal);border:1px solid rgba(20,184,166,0.3)">
+              AI
+            </div>
+            <a href="https://github.com/itty11/AI-Powered-Exam-Prediction-System"
+               class="proj-link" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
           </div>
-          <div style="font-size:.78rem;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem">
-            <span style="color:var(--teal,#14b8a6);flex-shrink:0">›</span>
-            JWT-secured REST API with session management
+
+          <div>
+            <div class="font-display fw-bold" style="font-size:1.1rem;margin-bottom:.3rem">
+              Exam PredictorAI
+            </div>
+            <span class="proj-tag">Full Stack AI</span>
           </div>
-          <div style="font-size:.78rem;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem">
-            <span style="color:var(--teal,#14b8a6);flex-shrink:0">›</span>
-            Real-time analysis progress with live polling
+
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">
+            An AI-powered examination question prediction platform that
+            analyses historical question papers and generates predicted
+            question papers as downloadable PDFs. Uses SBERT semantic
+            embeddings for question similarity detection.
+            Reported question repetition detection accuracy:
+            <strong style="color:var(--text)">90–100%</strong>
+            compared with a 60% TF-IDF baseline.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:.35rem">
+            <div style="font-size:.78rem;color:var(--muted)">
+              <span style="color:var(--teal)">›</span>
+              PDF extraction → Semantic similarity → LLM prediction → PDF generation
+            </div>
+            <div style="font-size:.78rem;color:var(--muted)">
+              <span style="color:var(--teal)">›</span>
+              JWT-secured REST API with session management
+            </div>
+            <div style="font-size:.78rem;color:var(--muted)">
+              <span style="color:var(--teal)">›</span>
+              Real-time analysis progress with live polling
+            </div>
           </div>
+
+          <div class="d-flex flex-wrap gap-1">
+            <span class="proj-tag">SBERT</span>
+            <span class="proj-tag">LangChain</span>
+            <span class="proj-tag">FastAPI</span>
+            <span class="proj-tag">React</span>
+            <span class="proj-tag">PyMuPDF</span>
+            <span class="proj-tag">ReportLab</span>
+            <span class="proj-tag">JWT</span>
+            <span class="proj-tag">Groq API</span>
+          </div>
+
         </div>
+      </div>
+      
 
-        <div class="d-flex flex-wrap gap-1">
-          <span class="proj-tag">SBERT</span>
-          <span class="proj-tag">LangChain</span>
-          <span class="proj-tag">FastAPI</span>
-          <span class="proj-tag">React</span>
-          <span class="proj-tag">PyMuPDF</span>
-          <span class="proj-tag">ReportLab</span>
-          <span class="proj-tag">JWT</span>
-          <span class="proj-tag">Groq API</span>
+      
+<!-- 03. RL DYNAMIC PRICING SYSTEM -->
+<div class="col-md-6">
+  <div class="card-dark c-purple h-100 d-flex flex-column gap-3">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-start">
+      <div class="proj-icon c-purple">RL</div>
+
+      <a href="https://github.com/itty11/rl-dynamic-pricing"
+         class="proj-link"
+         target="_blank"
+         rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+    </div>
+
+    <!-- Project Title -->
+    <div>
+      <div class="font-display fw-bold"
+           style="font-size:1.1rem;margin-bottom:.3rem">
+        Reinforcement Learning-Based Dynamic Pricing System
+      </div>
+
+      <span class="proj-tag">Reinforcement Learning</span>
+    </div>
+
+    <!-- Description -->
+    <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">
+      Developed a Q-learning-based dynamic pricing system that
+      simulates market conditions and learns pricing strategies
+      to optimize revenue while balancing customer demand
+      and unmet-demand penalties.
+    </p>
+
+    <!-- Key Features -->
+    <div style="display:flex;flex-direction:column;gap:.35rem">
+
+      <div style="font-size:.78rem;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem">
+        <span style="color:var(--purple);flex-shrink:0">›</span>
+        60-day synthetic market simulation
+      </div>
+
+      <div style="font-size:.78rem;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem">
+        <span style="color:var(--purple);flex-shrink:0">›</span>
+        Q-learning agent with configurable penalty scenarios
+      </div>
+
+      <div style="font-size:.78rem;color:var(--muted);display:flex;align-items:flex-start;gap:.5rem">
+        <span style="color:var(--purple);flex-shrink:0">›</span>
+        Multi-seed evaluation and interactive dashboard
+      </div>
+
+    </div>
+
+    <!-- Technology Stack -->
+    <div class="d-flex flex-wrap gap-1">
+      <span class="proj-tag">Python</span>
+      <span class="proj-tag">Q-Learning</span>
+      <span class="proj-tag">Reinforcement Learning</span>
+      <span class="proj-tag">NumPy</span>
+      <span class="proj-tag">Streamlit</span>
+      <span class="proj-tag">Pytest</span>
+    </div>
+
+  </div>
+</div>
+
+
+      <!-- 04. RAG ASSISTANT -->
+      <div class="col-md-6">
+        <div class="card-dark c-amber h-100 d-flex flex-column gap-3">
+
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="proj-icon c-amber">RAG</div>
+            <a href="https://github.com/itty11/AI-RAG-Assistant-using-LangChain-Final-Project-IBM-GenAI-Capstone-"
+               class="proj-link" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+
+          <div class="font-display fw-bold" style="font-size:1.1rem">
+            RAG Chatbot System
+          </div>
+
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">
+            Developed a Retrieval-Augmented Generation chatbot that
+            answers questions from documents using semantic search,
+            vector embeddings and large language models through
+            LangChain and FastAPI.
+          </p>
+
+          <div class="d-flex flex-wrap gap-1">
+            <span class="proj-tag">LangChain</span>
+            <span class="proj-tag">Gradio</span>
+            <span class="proj-tag">GenAI</span>
+            <span class="proj-tag">RAG</span>
+            <span class="proj-tag">Python</span>
+          </div>
+
         </div>
-      </div></div>
+      </div>
+
+      <!-- 05. SMART HEALTH RISK PREDICTOR -->
+      <div class="col-md-6">
+        <div class="card-dark c-green h-100 d-flex flex-column gap-3">
+
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="proj-icon c-green">ML</div>
+            <a href="https://github.com/itty11/Smart-Health-Risk-Predictor"
+               class="proj-link" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+
+          <div class="font-display fw-bold" style="font-size:1.1rem">
+            Smart Health Risk Predictor
+          </div>
+
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">
+            Developed a multi-disease prediction system using machine
+            learning algorithms including Logistic Regression,
+            Random Forest and XGBoost, with feature engineering
+            and model performance comparison across datasets.
+          </p>
+
+          <div class="d-flex flex-wrap gap-1">
+            <span class="proj-tag">Logistic Regression</span>
+            <span class="proj-tag">Random Forest</span>
+            <span class="proj-tag">XGBoost</span>
+            <span class="proj-tag">Scikit-learn</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 06. BERT NEWS CLASSIFIER -->
+      <div class="col-md-6">
+        <div class="card-dark c-purple h-100 d-flex flex-column gap-3">
+
+          <div class="d-flex justify-content-between align-items-start">
+            <div class="proj-icon c-purple">NLP</div>
+            <a href="https://github.com/itty11/BERT-based-News-Classifier"
+               class="proj-link" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+
+          <div class="font-display fw-bold" style="font-size:1.1rem">
+            BERT News Classifier
+          </div>
+
+          <p style="font-size:.88rem;color:var(--muted);line-height:1.7;flex:1">
+            Fine-tuned a BERT-based transformer model for news
+            classification, distinguishing fake and real news
+            using natural language processing techniques.
+          </p>
+
+          <div class="d-flex flex-wrap gap-1">
+            <span class="proj-tag">BERT</span>
+            <span class="proj-tag">NLP</span>
+            <span class="proj-tag">Jupyter Notebook</span>
+            <span class="proj-tag">Classification</span>
+          </div>
+
+        </div>
+      </div>
 
     </div>
   </div>
 </section>
+
 
 <!-- ══ EXPERIENCE ══ -->
 <section id="experience">
