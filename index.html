@@ -2402,15 +2402,14 @@ function toSpeakable(text) {
     .trim();
 }
 
-  text = toSpeakable(text);
-  if (!text) return;
-
 function speakText(text) {
+  const speakableText = toSpeakable(text);
+  if (!speakableText) return;
   if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
 
   try {
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(speakableText);
     utterance.rate = 0.95;
     utterance.onstart = () => avatarVideo.classList.add('speaking');
     utterance.onend = () => avatarVideo.classList.remove('speaking');
