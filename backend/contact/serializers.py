@@ -3,7 +3,13 @@ from rest_framework import serializers
 from .models import ContactMessage
 
 
+class ChatRequestSerializer(serializers.Serializer):
+    message = serializers.CharField(max_length=2000, trim_whitespace=True)
+
+
 class ContactSerializer(serializers.ModelSerializer):
+    message = serializers.CharField(max_length=5000, trim_whitespace=True)
+
     class Meta:
         model  = ContactMessage
         fields = ['id', 'name', 'email', 'message', 'sent_at', 'is_read']

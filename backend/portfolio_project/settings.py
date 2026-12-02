@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv('SECRET_KEY')
 DEBUG      = os.getenv('DEBUG', 'False') == 'True'
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -64,11 +64,7 @@ ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
     'ai-engineer-portfolio-ittyavira-c-abraham.onrender.com',
-    '.onrender.com',
 ]
-
-CORS_ALLOW_ALL_ORIGINS = True
-CORS_ALLOW_CREDENTIALS = True
 
 CORS_ALLOW_HEADERS = [
     'accept',
@@ -89,11 +85,17 @@ CORS_ALLOWED_ORIGINS = [
     'https://itty11.github.io',
 ]
 
+CORS_ALLOW_CREDENTIALS = False
+
 REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
-        'rest_framework.renderers.BrowsableAPIRenderer',
     ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '100/day',
+        'chat': '10/hour',
+        'contact': '5/hour',
+    },
 }
 
 LANGUAGE_CODE = 'en-us'
@@ -102,3 +104,9 @@ USE_I18N      = True
 USE_TZ        = True
 STATIC_URL    = '/static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000

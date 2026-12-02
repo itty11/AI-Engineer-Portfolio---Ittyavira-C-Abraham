@@ -1,6 +1,6 @@
 # 🤖 Ittyavira C Abraham — AI Engineer Portfolio
 
-> Personal portfolio website built with React, Bootstrap, Django REST Framework, and MongoDB Atlas.
+> Portfolio website built with a standalone HTML frontend, an optional React frontend, Django REST Framework, and MongoDB Atlas.
 
 ---
 
@@ -18,10 +18,7 @@ Portfolio/
 ├── frontend/
 │   ├── package.json
 │   ├── public/
-│   │   ├── portfolio.html          ← Main portfolio (Bootstrap standalone)
-│   │   ├── photo.jpg               ← Profile photo
-│   │   ├── ai_avatar.png           ← Tab favicon
-│   │   └── Ittyavira_C_Abraham_AI_Engineer_Resume.pdf
+│   │   └── index.html              ← React app entry point
 │   └── src/
 │       ├── index.jsx               ← React 18 entry point
 │       ├── App.jsx                 ← Root component
@@ -121,14 +118,16 @@ Portfolio/
 
 ### Frontend (Bootstrap — no install needed)
 
-Just open directly in browser:
+The deployed GitHub Pages site uses the root HTML page:
 ```
-frontend/public/portfolio.html
+index.html
 ```
 
 ---
 
 ### Frontend (React)
+
+The React app is an optional development frontend:
 
 ```bash
 cd frontend
@@ -168,13 +167,14 @@ Opens at → http://127.0.0.1:8000
 
 ## 🔑 Environment Variables
 
-Create `backend/.env` file:
+Create `backend/.env` from `backend/.env.example`:
 
 ```
-SECRET_KEY=your-django-secret-key
-DEBUG=True
+SECRET_KEY=replace-with-a-long-random-secret
+DEBUG=False
 MONGO_DB_NAME=portfolio_db
 MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/portfolio_db
+GROQ_API_KEY=your-groq-api-key
 ```
 
 Generate Django secret key:
@@ -188,11 +188,12 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/contact/` | Save contact message to MongoDB |
-| GET | `/api/contact/messages/` | List all messages |
-| GET | `/api/contact/messages/:id/` | Get single message |
-| PATCH | `/api/contact/messages/:id/` | Mark as read |
-| DELETE | `/api/contact/messages/:id/` | Delete message |
+| POST | `/api/contact/` | Save a validated contact message (rate limited) |
+| POST | `/api/chat/` | Get a portfolio assistant response (rate limited) |
+| GET | `/api/contact/messages/` | List the 100 most recent messages (staff only) |
+| GET | `/api/contact/messages/:id/` | Get a message (staff only) |
+| PATCH | `/api/contact/messages/:id/` | Mark a message as read (staff only) |
+| DELETE | `/api/contact/messages/:id/` | Delete a message (staff only) |
 
 ---
 
@@ -203,10 +204,15 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 http://127.0.0.1:8000/admin/
 ```
 
+Sign in as a staff user, open **Contact messages**, then select **Open MongoDB inbox**.
+The inbox shows up to the 100 most recent submissions stored in MongoDB Atlas.
+
 **API:**
 ```
 http://127.0.0.1:8000/api/contact/messages/
 ```
+
+The message-management API requires staff authentication.
 
 ---
 
@@ -246,8 +252,10 @@ http://127.0.0.1:8000/api/contact/messages/
 
 - API keys and secrets stored in `.env` file
 - `.env` is listed in `.gitignore` — never uploaded to GitHub
-- MongoDB Atlas IP whitelisted
-- CORS configured for allowed origins only
+- MongoDB Atlas network access configured for the backend
+- CORS allows only configured frontend development and GitHub Pages origins
+- Public chat and contact submission endpoints are rate limited and validate input size
+- Contact message management endpoints require an authenticated staff account
 
 ---
 

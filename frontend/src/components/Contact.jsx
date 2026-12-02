@@ -2,6 +2,11 @@
 import { useState } from 'react';
 import '../styles/Contact.scss';
 
+const API_BASE_URL = (
+  process.env.REACT_APP_API_URL ||
+  'https://ai-engineer-portfolio-ittyavira-c-abraham.onrender.com'
+).replace(/\/+$/, '');
+
 const Contact = ({ personal }) => {
   const [form, setForm]     = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState(null); // 'sent' | 'error' | null
@@ -9,12 +14,32 @@ const Contact = ({ personal }) => {
   const handleChange = (e) =>
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Wire to your backend / EmailJS / Formspree here
-    setStatus('sent');
-    setForm({ name: '', email: '', message: '' });
-    setTimeout(() => setStatus(null), 4000);
+    setStatus('sending');
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/contact/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Contact request failed (${response.status}).`);
+      }
+
+      setStatus('sent');
+      setForm({ name: '', email: '', message: '' });
+      setTimeout(() => setStatus(null), 4000);
+    } catch (error) {
+      console.error('Contact submission failed.', error);
+      setStatus('error');
+    }
   };
 
   return (
@@ -54,7 +79,7 @@ const Contact = ({ personal }) => {
             </div>
 
             {/* ── Right: form ── */}
-            <form className="contact__form" onSubmit={handleSubmit} noValidate>
+            <form className="contact__form" onSubmit={handleSubmit}>
               <div className="contact__field">
                 <label htmlFor="name">Name</label>
                 <input
@@ -62,6 +87,7 @@ const Contact = ({ personal }) => {
                   placeholder="Your name"
                   value={form.name}
                   onChange={handleChange}
+                  maxLength={100}
                   required
                 />
               </div>
@@ -73,6 +99,7 @@ const Contact = ({ personal }) => {
                   placeholder="your@email.com"
                   value={form.email}
                   onChange={handleChange}
+                  maxLength={254}
                   required
                 />
               </div>
@@ -84,6 +111,7 @@ const Contact = ({ personal }) => {
                   placeholder="Tell me about the project or opportunity…"
                   value={form.message}
                   onChange={handleChange}
+                  maxLength={5000}
                   required
                 />
               </div>
@@ -91,10 +119,13 @@ const Contact = ({ personal }) => {
               <button
                 className="contact__submit"
                 type="submit"
-                disabled={!form.name || !form.email || !form.message}
+                disabled={status === 'sending' || !form.name.trim() || !form.email.trim() || !form.message.trim()}
               >
-                {status === 'sent' ? '✓ Message sent!' : 'Send Message'}
+                {status === 'sending' ? 'Sending...' : status === 'sent' ? '✓ Message sent!' : status === 'error' ? 'Try again' : 'Send Message'}
               </button>
+              <p role="status" aria-live="polite">
+                {status === 'error' ? 'Message could not be sent. Please try again later.' : ''}
+              </p>
             </form>
 
           </div>

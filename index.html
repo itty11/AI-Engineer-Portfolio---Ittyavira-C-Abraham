@@ -1340,9 +1340,28 @@
   background:linear-gradient(145deg, rgba(17,27,47,.88), rgba(12,18,32,.9));
 }
 .exp-company-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
   margin-bottom:1.1rem;
   padding-bottom:.85rem;
   border-bottom:1px solid var(--border);
+}
+.exp-company-logo{
+  display:block;
+  flex:0 0 auto;
+  object-fit:contain;
+  background:#fff;
+  border-radius:9px;
+}
+.exp-company-logo--cic{ width:62px; height:62px; padding:4px; }
+.exp-company-logo--edunet{
+  width:132px;
+  height:58px;
+  object-fit:cover;
+  object-position:center 52%;
+  border-radius:5px;
 }
 .exp-meta{
   font-family:'JetBrains Mono',monospace;
@@ -1361,6 +1380,11 @@
 
 @media (max-width:767.98px){
   .exp-company{ padding:1.1rem; }
+}
+
+@media (max-width:420px){
+  .exp-company-logo--cic{ width:52px; height:52px; }
+  .exp-company-logo--edunet{ width:108px; height:48px; }
 }
 
 /* ── Certifications ── */
@@ -2038,8 +2062,11 @@
       <!-- ── Company 1: CIC ── -->
       <div class="exp-company">
         <div class="exp-company-head">
-          <div class="font-display fw-bold" style="font-size:1.05rem">Cyber Intelligence Corps (CIC)</div>
-          <div class="exp-meta">Internship · Thiruvananthapuram, Kerala, India</div>
+          <div>
+            <div class="font-display fw-bold" style="font-size:1.05rem">Cyber Intelligence Corps (CIC)</div>
+            <div class="exp-meta">Internship · Thiruvananthapuram, Kerala, India</div>
+          </div>
+          <img class="exp-company-logo exp-company-logo--cic" src="cic_logo.jpg" alt="Cyber Intelligence Corps logo" loading="lazy" />
         </div>
 
         <!-- Role 1: current -->
@@ -2086,8 +2113,11 @@
       <!-- ── Company 2: Edunet ── -->
       <div class="exp-company">
         <div class="exp-company-head">
-          <div class="font-display fw-bold" style="font-size:1.05rem">Edunet Foundation</div>
-          <div class="exp-meta">Internship · Bengaluru, Karnataka, India · Remote</div>
+          <div>
+            <div class="font-display fw-bold" style="font-size:1.05rem">Edunet Foundation</div>
+            <div class="exp-meta">Internship · Bengaluru, Karnataka, India · Remote</div>
+          </div>
+          <img class="exp-company-logo exp-company-logo--edunet" src="edunet_foundation.png" alt="Edunet Foundation logo" loading="lazy" />
         </div>
 
         <div class="d-flex gap-3">
@@ -2358,15 +2388,15 @@
         <div class="form-dark">
           <div class="mb-3">
             <label class="form-label-dark mb-1">Name</label>
-            <input type="text" class="form-control form-control-dark" placeholder="Your name" id="fname" />
+            <input type="text" class="form-control form-control-dark" placeholder="Your name" id="fname" maxlength="100" required />
           </div>
           <div class="mb-3">
             <label class="form-label-dark mb-1">Email</label>
-            <input type="email" class="form-control form-control-dark" placeholder="your@email.com" id="femail" />
+            <input type="email" class="form-control form-control-dark" placeholder="your@email.com" id="femail" maxlength="254" required />
           </div>
           <div class="mb-3">
             <label class="form-label-dark mb-1">Message</label>
-            <textarea class="form-control form-control-dark" rows="4" placeholder="Tell me about the project or opportunity…" id="fmsg"></textarea>
+            <textarea class="form-control form-control-dark" rows="4" placeholder="Tell me about the project or opportunity…" id="fmsg" maxlength="5000" required></textarea>
           </div>
           <button class="btn-submit" id="fsend" onclick="handleSend()">Send Message</button>
         </div>
@@ -2456,7 +2486,7 @@
       id="avatar-video"
       src="Bot.mp4"
       playsinline
-      preload="auto"
+      preload="none"
     ></video>
   </div>
 
@@ -2715,11 +2745,13 @@ document.addEventListener('keydown', (event) => {
 
   // Form submit
   async function handleSend() {
+    const nameInput = document.getElementById('fname');
     const name  = document.getElementById('fname').value.trim();
     const email = document.getElementById('femail').value.trim();
     const msg   = document.getElementById('fmsg').value.trim();
 
     if (!name || !email || !msg) return;
+    if (!document.getElementById('femail').reportValidity()) return;
 
     const btn = document.getElementById('fsend');
     btn.textContent = 'Sending...';
@@ -2732,18 +2764,16 @@ document.addEventListener('keydown', (event) => {
             body: JSON.stringify({ name, email, message: msg }),
         });
 
-        if (res.ok) {
-            btn.textContent = '✓ Message sent!';
-            document.getElementById('fname').value  = '';
-            document.getElementById('femail').value = '';
-            document.getElementById('fmsg').value   = '';
-        } else {
-            btn.textContent = '✗ Try again later.';
-            btn.disabled = false;
-        }
-    } catch (err) {
+        if (!res.ok) throw new Error(`Contact request failed (${res.status}).`);
+        btn.textContent = '✓ Message sent!';
+        nameInput.value = '';
+        document.getElementById('femail').value = '';
+        document.getElementById('fmsg').value   = '';
+    } catch (error) {
+        console.error('Contact submission failed.', error);
         btn.textContent = '✗ Try again later.';
         btn.disabled = false;
+        return;
     }
 
     setTimeout(() => {

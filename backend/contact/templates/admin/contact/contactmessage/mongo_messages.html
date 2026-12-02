@@ -1,0 +1,48 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Home</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label='contact' %}">Contact</a>
+  &rsaquo; <a href="{% url 'admin:contact_contactmessage_changelist' %}">Contact messages</a>
+  &rsaquo; MongoDB inbox
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <h1>MongoDB contact inbox</h1>
+  <p>Showing the 100 most recent submissions.</p>
+
+  {% if load_error %}
+    <p class="errornote">The inbox could not be loaded. Check the MongoDB connection.</p>
+  {% elif contact_messages %}
+    <div class="results">
+      <table id="result_list">
+        <thead>
+          <tr>
+            <th scope="col">Received</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Message</th>
+            <th scope="col">Read</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in contact_messages %}
+          <tr>
+            <td>{{ item.sent_at|date:"Y-m-d H:i" }}</td>
+            <td>{{ item.name }}</td>
+            <td><a href="mailto:{{ item.email }}">{{ item.email }}</a></td>
+            <td>{{ item.message|linebreaksbr }}</td>
+            <td>{{ item.is_read|yesno:"Yes,No" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No contact messages yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
